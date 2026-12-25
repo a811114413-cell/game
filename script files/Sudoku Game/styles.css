@@ -70,4 +70,4 @@ progress::-moz-progress-bar { background: #9b83b9; }
 .error-panel { background: #fbe9ec; border: 1px solid #dcafba; padding: 20px; border-radius: 10px; color: #942b45; }
 @media (max-width: 800px) { .app { padding: 22px; } .game-layout { gap: 20px; grid-template-columns: minmax(0, 1fr) 225px; } .board-card { padding: 15px; } .cell { font-size: min(var(--cell-font), 4vw); } }
 @media (max-width: 620px) { .app { padding: 20px 16px; } .brand-tag { display: none; } .intro { padding: 30px 0 25px; } .game-layout { grid-template-columns: minmax(0, 1fr); } .board-card { padding: 17px; } .cell { font-size: clamp(16px, 5vw, var(--cell-font)); } .side-panel { padding: 5px 4px; } .session-heading { display: none; } .keypad { grid-template-columns: repeat(var(--key-cols), 1fr); } .rule-card { margin-top: 3px; } }
-@media (prefers-reduced-motion: no-preference) { button { transition: background-color .12s ease; } }
+@media (prefers-reduced-motion: no-preference) { button { transition: background-color var(--button-transition-duration) ease; } }

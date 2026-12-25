@@ -16,7 +16,14 @@
     }
     if (!Number.isFinite(cellSize) || cellSize < 32 || cellSize > 80) throw new Error('cellSize 必须在 32–80 之间。');
     if (!Number.isFinite(clueRatio) || clueRatio < 0.35 || clueRatio > 0.8) throw new Error('clueRatio 必须在 0.35–0.8 之间。');
-    return Object.freeze({ size, boxRows, boxCols, cellSize, clueRatio });
+    const timings = config.animationDurations;
+    if (!timings || typeof timings !== 'object' || Array.isArray(timings)) throw new Error('请在配置文件中提供 animationDurations 动画时长对象。');
+    const animationDurations = {};
+    for (const name of ['boardEntrance', 'screenShake', 'completionCheck', 'buttonTransition']) {
+      if (!Number.isFinite(timings[name]) || timings[name] < 0) throw new Error('animationDurations.' + name + ' 必须是大于等于 0 的有限数字（毫秒）。');
+      animationDurations[name] = timings[name];
+    }
+    return Object.freeze({ size, boxRows, boxCols, cellSize, clueRatio, animationDurations: Object.freeze(animationDurations) });
   }
 
   function symbol(value) { return value <= 9 ? String(value) : String.fromCharCode(55 + value); }

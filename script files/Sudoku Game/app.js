@@ -10,7 +10,8 @@
     $('error-panel').textContent = '无法启动游戏：' + error.message;
     return;
   }
-  const { size, boxRows, boxCols, cellSize } = config;
+  const { size, boxRows, boxCols, cellSize, animationDurations } = config;
+  document.documentElement.style.setProperty('--button-transition-duration', animationDurations.buttonTransition + 'ms');
   let puzzle = [], solution = [], values = [], history = [], selected = 0;
   let startedAt = 0, finishedAt = 0, checked = false;
   const cells = [], keypadButtons = [];
@@ -58,29 +59,33 @@
       { transform: 'scale(1)', opacity: 1 }
     ], { duration, easing: 'ease-out' });
   }
+  function playScreenShake() {
+    if (reducedMotion.matches || animationDurations.screenShake === 0) return;
+    screenShake = app.animate([
+      { transform: 'translate(0, 0)' },
+      { transform: 'translate(-2px, 1px)' },
+      { transform: 'translate(2px, -1px)' },
+      { transform: 'translate(-1px, 0)' },
+      { transform: 'translate(1px, 1px)' },
+      { transform: 'translate(0, 0)' }
+    ], { duration: animationDurations.screenShake, easing: 'linear' });
+  }
   function playBoardEntrance() {
     if (boardEntrance) boardEntrance.cancel();
     if (screenShake) screenShake.cancel();
     boardEntrance = null; screenShake = null;
     boardScroll.classList.remove('is-entering');
     if (reducedMotion.matches || typeof board.animate !== 'function') return;
+    if (animationDurations.boardEntrance === 0) { playScreenShake(); return; }
     // 入场时暂时放开滚动容器的裁剪，让整个棋盘从三倍大小缩入。
     boardScroll.classList.add('is-entering');
-    const entrance = scaleIn(board, 500);
+    const entrance = scaleIn(board, animationDurations.boardEntrance);
     boardEntrance = entrance;
     entrance.onfinish = () => {
       if (boardEntrance !== entrance) return;
       boardEntrance = null;
       boardScroll.classList.remove('is-entering');
-      if (reducedMotion.matches) return;
-      screenShake = app.animate([
-        { transform: 'translate(0, 0)' },
-        { transform: 'translate(-2px, 1px)' },
-        { transform: 'translate(2px, -1px)' },
-        { transform: 'translate(-1px, 0)' },
-        { transform: 'translate(1px, 1px)' },
-        { transform: 'translate(0, 0)' }
-      ], { duration: 150, easing: 'linear' });
+      playScreenShake();
     };
   }
   function select(index, focus = true) {
@@ -119,8 +124,8 @@
     completionCheck.hidden = !complete;
     if (!complete && completionEntrance) {
       completionEntrance.cancel(); completionEntrance = null;
-    } else if (showCompletion && !reducedMotion.matches && typeof completionCheck.animate === 'function') {
-      completionEntrance = scaleIn(completionCheck, 200);
+    } else if (showCompletion && animationDurations.completionCheck > 0 && !reducedMotion.matches && typeof completionCheck.animate === 'function') {
+      completionEntrance = scaleIn(completionCheck, animationDurations.completionCheck);
     }
     $('completion-indicator').classList.toggle('is-complete', complete);
     $('completion-message').textContent = complete ? '已正确完成答题' : '尚未完成答题';

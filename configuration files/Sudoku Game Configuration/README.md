@@ -17,6 +17,20 @@
 - `cellSize`：单元格最大边长，32–80 像素。屏幕空间不足时会缩小；大棋盘可横向滚动。
 - `clueRatio`：目标已知数字比例，0.35–0.8。越小通常留白越多；为了保证唯一解，实际线索数可能超过目标。
 
+所有动画时长都在 `animationDurations` 中配置，单位为**毫秒**（1000 毫秒 = 1 秒）：
+
+| 配置项 | 对应动画 | 默认值 |
+| --- | --- | --- |
+| `boardEntrance` | 棋盘从三倍大小缩至正常大小，同时从透明渐变清晰 | 500（0.5 秒） |
+| `screenShake` | 棋盘入场结束后，画面轻微抖动 | 150（0.15 秒） |
+| `completionCheck` | 绿色 ✔ 从三倍大小缩至正常大小，同时淡入 | 200（0.2 秒） |
+| `buttonTransition` | 按钮背景颜色过渡 | 120（0.12 秒） |
+
+每项必须为大于等于 0 的有限数字。设为 `0` 可单独关闭对应动画；四项均设为 `0` 可关闭全部动画。
+棋盘入场时长为 `0` 时，若抖动时长大于 `0`，画面会立即播放抖动。
+系统启用“减少动态效果”时，游戏会跳过这些动画，直接显示正常状态。
+修改任意时长后，保存文件并刷新游戏即可生效。请保留全部四个配置项。
+
 例如，改为 6 × 6 并适当增大格子：
 
 ```js
@@ -25,7 +39,13 @@ window.SUDOKU_CONFIG = Object.freeze({
   boxRows: 2,
   boxCols: 3,
   cellSize: 60,
-  clueRatio: 0.5
+  clueRatio: 0.5,
+  animationDurations: Object.freeze({
+    boardEntrance: 500,
+    screenShake: 150,
+    completionCheck: 200,
+    buttonTransition: 120
+  })
 });
 ```
 
