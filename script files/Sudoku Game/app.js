@@ -78,7 +78,11 @@
     $('erase').disabled = !!puzzle[selected] || !!finishedAt;
     keypadButtons.forEach(button => { button.disabled = !!puzzle[selected] || !!finishedAt; });
     $('hint').disabled = !!finishedAt;
-    if (filled === values.length && invalid.size === 0) {
+    const complete = filled === values.length && invalid.size === 0;
+    $('completion-check').hidden = !complete;
+    $('completion-indicator').classList.toggle('is-complete', complete);
+    $('completion-message').textContent = complete ? '已正确完成答题' : '尚未完成答题';
+    if (complete) {
       if (!finishedAt) finishedAt = Date.now();
       status('完成了！每个数字都找到了自己的位置。');
       keypadButtons.forEach(button => { button.disabled = true; });

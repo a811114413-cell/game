@@ -24,7 +24,16 @@
     <section id="error-panel" class="error-panel" role="alert" hidden></section>
     <section id="game" class="game-layout" hidden>
       <div class="board-card">
-        <div class="board-toolbar"><span id="board-label" class="board-label"></span><span id="timer" aria-label="已用时间">00:00</span></div>
+        <div class="board-toolbar">
+          <span id="board-label" class="board-label"></span>
+          <div class="timer-panel">
+            <span id="timer" aria-label="已用时间">00:00</span>
+            <div id="completion-indicator" class="completion-indicator" role="status" aria-live="polite" aria-atomic="true">
+              <span id="completion-check" class="completion-check" aria-hidden="true" hidden>✔</span>
+              <span id="completion-message" class="sr-only">尚未完成答题</span>
+            </div>
+          </div>
+        </div>
         <div class="board-scroll"><div id="board" class="board" role="grid" aria-label="数独棋盘" aria-describedby="keyboard-help"></div></div>
         <div class="board-footer"><span><i class="legend-dot"></i> 深色数字为固定题目</span><span id="filled-label"></span></div>
       </div>
