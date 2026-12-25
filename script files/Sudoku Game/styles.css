@@ -1,12 +1,12 @@
 :root { color-scheme: light; font-family: "Segoe UI", "Microsoft YaHei", sans-serif; color: #292738; background: #f7f6f2; font-synthesis: none; }
 * { box-sizing: border-box; }
 [hidden] { display: none !important; }
-body { margin: 0; }
+body { margin: 0; overflow-x: clip; }
 button, a { -webkit-tap-highlight-color: transparent; }
 button { font: inherit; cursor: pointer; }
 button:disabled { cursor: default; opacity: .45; }
 button:focus-visible, a:focus-visible { outline: 3px solid #8867c4; outline-offset: 3px; }
-.app { max-width: 1120px; margin: auto; padding: 30px 40px 20px; }
+.app { max-width: 1120px; margin: auto; padding: 30px 40px 20px; overflow: clip; }
 .page-header { display: flex; align-items: center; justify-content: space-between; padding-bottom: 24px; border-bottom: 1px solid #e7e4dd; }
 .brand { text-decoration: none; color: #383148; letter-spacing: 3px; font-size: 17px; font-weight: 800; display: flex; align-items: center; gap: 12px; }
 .brand-icon { display: inline-grid; place-items: center; width: 33px; height: 33px; background: #e9e2f1; color: #79629b; border-radius: 9px; font-size: 27px; }
@@ -25,9 +25,10 @@ h1 { margin: 12px 0; font-size: clamp(24px, 4vw, 32px); font-weight: 600; letter
 #timer { color: #8e849a; font-variant-numeric: tabular-nums; letter-spacing: 1px; background: #f6f3f9; padding: 6px 10px; border-radius: 6px; }
 .completion-indicator { display: grid; place-items: center; height: 32px; border: 1px solid #e3dce9; border-radius: 6px; background: #fff; }
 .completion-indicator.is-complete { border-color: #8cbd96; background: #edf8ef; }
-.completion-check { color: #21833f; font-size: 22px; line-height: 1; }
+.completion-check { display: inline-block; color: #21833f; font-size: 22px; line-height: 1; transform-origin: center; }
 .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0; }
 .board-scroll { overflow-x: auto; padding: 3px; margin: -3px; }
+.board-scroll.is-entering { position: relative; z-index: 1; overflow: visible; pointer-events: none; }
 .board { width: min(100%, calc(var(--size) * var(--cell-size))); min-width: calc(var(--size) * 28px); border: 2px solid #51435f; margin: auto; border-radius: 4px; overflow: hidden; }
 .board-row { display: grid; grid-template-columns: repeat(var(--size), minmax(0, 1fr)); }
 .cell { display: grid; place-items: center; padding: 0; border: 0; border-right: 1px solid #e1dde6; border-bottom: 1px solid #e1dde6; border-radius: 0; aspect-ratio: 1; min-width: 0; background: #fff; color: #8063b1; font-size: var(--cell-font); font-weight: 500; font-variant-numeric: tabular-nums; }

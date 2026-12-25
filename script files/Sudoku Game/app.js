@@ -15,6 +15,11 @@
   let startedAt = 0, finishedAt = 0, checked = false;
   const cells = [], keypadButtons = [];
   const board = $('board');
+  const boardScroll = board.parentElement;
+  const app = document.querySelector('.app');
+  const completionCheck = $('completion-check');
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let boardEntrance = null, screenShake = null, completionEntrance = null;
   board.style.setProperty('--size', size);
   board.style.setProperty('--cell-size', cellSize + 'px');
   board.style.setProperty('--cell-font', Math.max(16, Math.round(cellSize * 0.44)) + 'px');
@@ -47,6 +52,37 @@
   $('keypad').style.setProperty('--key-cols', size <= 9 ? 3 : 4);
 
   function status(message) { $('status').textContent = message; }
+  function scaleIn(element, duration) {
+    return element.animate([
+      { transform: 'scale(3)', opacity: 0 },
+      { transform: 'scale(1)', opacity: 1 }
+    ], { duration, easing: 'ease-out' });
+  }
+  function playBoardEntrance() {
+    if (boardEntrance) boardEntrance.cancel();
+    if (screenShake) screenShake.cancel();
+    boardEntrance = null; screenShake = null;
+    boardScroll.classList.remove('is-entering');
+    if (reducedMotion.matches || typeof board.animate !== 'function') return;
+    // 入场时暂时放开滚动容器的裁剪，让整个棋盘从三倍大小缩入。
+    boardScroll.classList.add('is-entering');
+    const entrance = scaleIn(board, 500);
+    boardEntrance = entrance;
+    entrance.onfinish = () => {
+      if (boardEntrance !== entrance) return;
+      boardEntrance = null;
+      boardScroll.classList.remove('is-entering');
+      if (reducedMotion.matches) return;
+      screenShake = app.animate([
+        { transform: 'translate(0, 0)' },
+        { transform: 'translate(-2px, 1px)' },
+        { transform: 'translate(2px, -1px)' },
+        { transform: 'translate(-1px, 0)' },
+        { transform: 'translate(1px, 1px)' },
+        { transform: 'translate(0, 0)' }
+      ], { duration: 150, easing: 'linear' });
+    };
+  }
   function select(index, focus = true) {
     selected = index; render();
     if (focus) cells[index].focus();
@@ -79,7 +115,13 @@
     keypadButtons.forEach(button => { button.disabled = !!puzzle[selected] || !!finishedAt; });
     $('hint').disabled = !!finishedAt;
     const complete = filled === values.length && invalid.size === 0;
-    $('completion-check').hidden = !complete;
+    const showCompletion = complete && completionCheck.hidden;
+    completionCheck.hidden = !complete;
+    if (!complete && completionEntrance) {
+      completionEntrance.cancel(); completionEntrance = null;
+    } else if (showCompletion && !reducedMotion.matches && typeof completionCheck.animate === 'function') {
+      completionEntrance = scaleIn(completionCheck, 200);
+    }
     $('completion-indicator').classList.toggle('is-complete', complete);
     $('completion-message').textContent = complete ? '已正确完成答题' : '尚未完成答题';
     if (complete) {
@@ -112,6 +154,7 @@
     values = puzzle.slice(); history = []; checked = false; finishedAt = 0; startedAt = Date.now();
     selected = Math.max(0, values.indexOf(0));
     status('选择一个空格，开始你的思考。'); render();
+    playBoardEntrance();
   }
   function undo() {
     const last = history.pop(); if (!last) return;
