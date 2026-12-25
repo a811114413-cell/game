@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>数独 · Sudoku</title>
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="../../configuration%20files/Sudoku%20Game%20Configuration/config.js"></script>
+  <script defer src="engine.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main class="app">
+    <header class="page-header">
+      <a class="brand" href="index.html" aria-label="数独首页"><span class="brand-icon" aria-hidden="true">▦</span> SUDOKU <span class="brand-tag">专注片刻</span></a>
+      <span class="offline">离线也能玩</span>
+    </header>
+    <section class="intro">
+      <p class="eyebrow">A LITTLE SPACE TO THINK</p>
+      <h1>留一点时间，给思考。</h1>
+      <p>从一个数字开始，让每一格各得其所。</p>
+    </section>
+    <section id="error-panel" class="error-panel" role="alert" hidden></section>
+    <section id="game" class="game-layout" hidden>
+      <div class="board-card">
+        <div class="board-toolbar"><span id="board-label" class="board-label"></span><span id="timer" aria-label="已用时间">00:00</span></div>
+        <div class="board-scroll"><div id="board" class="board" role="grid" aria-label="数独棋盘" aria-describedby="keyboard-help"></div></div>
+        <div class="board-footer"><span><i class="legend-dot"></i> 深色数字为固定题目</span><span id="filled-label"></span></div>
+      </div>
+      <aside class="side-panel" aria-label="游戏控制">
+        <div class="session-heading"><span class="eyebrow">YOUR DAILY FOCUS</span><h2>一格一格，解开它。</h2></div>
+        <div class="progress-heading"><span>完成进度</span><strong id="progress-label">0%</strong></div>
+        <progress id="progress" value="0" max="100" aria-label="完成进度"></progress>
+        <div id="keypad" class="keypad" aria-label="输入数字"></div>
+        <div class="utility-actions"><button id="erase" type="button">⌫ 清除</button><button id="undo" type="button" disabled>↶ 撤销</button></div>
+        <div class="utility-actions"><button id="check" type="button">检查答案</button><button id="hint" type="button">给我提示</button></div>
+        <p id="status" class="status" role="status" aria-live="polite"></p>
+        <button id="new-game" class="primary" type="button">开始新游戏 <span aria-hidden="true">↗</span></button>
+        <button id="reset" class="reset" type="button">重新开始本题</button>
+        <div class="rule-card"><h3>简单的规则，耐心的挑战。</h3><p id="rules"></p><p id="keyboard-help">点击空格后选择数字。也可使用键盘输入、方向键移动，Delete 清除，Ctrl / ⌘ + Z 撤销。10–16 使用 A–G。</p></div>
+      </aside>
+    </section>
+    <footer class="page-footer">不必着急，答案就在下一次思考里。</footer>
+  </main>
+</body>
+</html>
