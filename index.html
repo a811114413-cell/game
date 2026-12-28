@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>游戏大厅 · Game Library</title>
+  <link rel="stylesheet" href="launcher.css">
+  <script defer src="launcher.js"></script>
+</head>
+<body>
+  <main>
+    <header><span class="brand">▦ &nbsp; GAME LIBRARY</span><span>给自己一点游戏时间</span></header>
+    <section class="launcher" aria-labelledby="title">
+      <p class="eyebrow">YOUR NEXT LITTLE ADVENTURE</p>
+      <h1 id="title">今天，玩点什么？</h1>
+      <p class="intro">选一款游戏，开始一段属于你的休闲时光。</p>
+      <div class="card">
+        <div class="card-top"><span class="icon" aria-hidden="true">▦</span><div><h2>我的游戏</h2><p id="game-count">正在读取游戏目录…</p></div></div>
+        <label for="game-select">选择游戏</label>
+        <select id="game-select" disabled><option value="">正在加载…</option></select>
+        <button id="launch-game" class="primary" type="button" disabled>启动游戏 <span aria-hidden="true">↗</span></button>
+        <p id="message" role="status" aria-live="polite"></p>
+        <div class="secondary"><button id="refresh-games" type="button">↻ 刷新列表</button><button id="choose-folder" type="button" hidden>选择 script files 文件夹</button></div>
+      </div>
+      <p id="help" class="help">自动读取 script files 的直属子文件夹，启动前检查 index.html。</p>
+    </section>
+    <footer>一个入口，找到你的下一场游戏。</footer>
+  </main>
+</body>
+</html>
